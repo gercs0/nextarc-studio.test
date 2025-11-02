@@ -1,7 +1,12 @@
-
 {
-  "functions": { "api/submit.js": { "runtime": "nodejs20.x" } },
-  "routes": [
-    { "src": "/api/submit", "dest": "/api/submit.js" }
-  ]
+  "build": {
+    "env": {
+      "NODE_VERSION": "20"
+    }
+  },
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "nodejs20.x"
+    }
+  }
 }
