@@ -1,6 +1,6 @@
 
 {
-  "functions": { "api/submit.js": { "runtime": "nodejs18.x" } },
+  "functions": { "api/submit.js": { "runtime": "nodejs20.x" } },
   "routes": [
     { "src": "/api/submit", "dest": "/api/submit.js" }
   ]
