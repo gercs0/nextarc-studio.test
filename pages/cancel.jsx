@@ -1,0 +1,1 @@
+export default ()=> <div className='max-w-3xl mx-auto p-10 text-center'><h1 className='text-3xl font-bold text-rose-400'>Payment canceled</h1><p className='text-slate-400 mt-4'>No charges were made.</p></div>

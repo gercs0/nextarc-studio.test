@@ -1,12 +1,11 @@
+
 {
-  "build": {
-    "env": {
-      "NODE_VERSION": "20"
-    }
-  },
   "functions": {
-    "api/**/*.js": {
-      "runtime": "nodejs20.x"
-    }
-  }
+    "api/submit.js": { "runtime": "nodejs20.x" },
+    "api/create-checkout-session.js": { "runtime": "nodejs20.x" }
+  },
+  "routes": [
+    { "src": "/api/submit", "dest": "/api/submit.js" },
+    { "src": "/api/create-checkout-session", "dest": "/api/create-checkout-session.js" }
+  ]
 }

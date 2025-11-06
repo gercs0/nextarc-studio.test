@@ -1,14 +1,26 @@
 
-# NextArc Studio (ready-to-deploy)
+# NextArc Studio – Deploy Guide (Stripe 8% Commission)
 
-## 1) Environment Variables (Vercel → Project → Settings → Environment Variables)
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` = your Cloudinary cloud name (e.g. dx2ln0aei)
-- `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` = your unsigned preset (e.g. nextarc_unsigned)
-- `DISCORD_WEBHOOK_URL` = your Discord webhook URL
-- `NEXT_PUBLIC_DISCORD_INVITE` = your Discord invite link (for 'Join Room' button)
-- `NEXT_PUBLIC_LOGO_URL` (optional) = absolute URL to your logo image (e.g. https://.../logo.png)
+## ENV (Vercel → Settings → Environment Variables)
+DISCORD_WEBHOOK_URL=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_UPLOAD_PRESET=
+NEXT_PUBLIC_LOGO_URL=
+NEXT_PUBLIC_SITE_NAME=NextArc Studio
+NEXT_PUBLIC_DISCORD_ROOM_URL=
+NEXT_PUBLIC_FEE_PERCENT=8
+STRIPE_SECRET_KEY=
+# optional if you use Stripe Connect to auto route funds
+STRIPE_CONNECT_ACCOUNT=
 
-Apply to **All Environments**, then **Redeploy**.
+## Deploy
+1) Push all files to a GitHub repo
+2) Import to Vercel (Framework: Next.js, Root: ./)
+3) Add env vars above
+4) Deploy (use Redeploy → Clear build cache if needed)
 
-## 2) Deploy
-- Push to GitHub, import into Vercel as **Next.js** (root directory = `./`), and Deploy.
+## Notes
+- Cloudinary unsigned upload via data URL; sanitized public_id
+- Discord webhook embed with @everyone + thumbnail
+- Stripe Checkout charges buyer amount + 8% fee
+- With Connect: your platform keeps 8% via application_fee_amount, rest goes to connected account

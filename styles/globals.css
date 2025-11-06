@@ -2,12 +2,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root { --bg: #0b1220; }
-html, body, #__next { height: 100%; }
-body { background: radial-gradient(1000px 300px at 50% -200px, #1a1a1a 60%, transparent 60%), var(--bg); }
-
-.btn{ @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors; }
-.btn-primary{ @apply bg-slate-200 text-slate-900 hover:bg-white; }
-.btn-ghost{ @apply bg-slate-800/50 text-white hover:bg-slate-700/70 border border-slate-700; }
-.card{ @apply bg-slate-900/30 backdrop-blur border border-slate-800/50 rounded-xl; }
+html,body,#__next{height:100%}
+body{@apply bg-slate-950 text-slate-200}
+.card{@apply bg-slate-900/40 backdrop-blur border border-slate-800 rounded-xl}
+.btn{@apply px-4 py-2 rounded-lg font-semibold transition-colors}
+.btn-primary{@apply bg-slate-200 text-slate-900 hover:bg-white}
+.btn-ghost{@apply bg-slate-800 text-white hover:bg-slate-700 border border-slate-700}
+.stat{@apply card p-6 flex items-center gap-4}
